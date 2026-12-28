@@ -197,7 +197,7 @@
             <div class="rounded-xl bg-gradient-to-br from-rose-900 to-rose-950 text-white p-4 space-y-3 shadow-sm">
               <div class="flex items-center justify-between text-xs text-rose-200">
                 <span id="display-bank-name" class="font-semibold tracking-wide">Public Bank（大眾銀行）</span>
-                <span class="px-2 py-0.5 rounded bg-white/15 text-amber-200 text-[10px]">DuitNow / IBG</span>
+                <span class="px-2 py-0.5 rounded bg-white/15 text-amber-200 text-[10px]">銀行轉帳</span>
               </div>
               <div>
                 <p class="text-[11px] text-rose-200/90">銀行帳號 Account No.</p>
@@ -263,42 +263,38 @@
             <h2 class="font-bold text-rose-950 text-base">填寫登報資料並上傳憑單</h2>
           </div>
 
-          <!-- Name & Type -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div class="sm:col-span-2">
-              <label for="input-name" class="block text-sm font-semibold text-stone-800 mb-1">
-                登報芳名 <span class="text-rose-600">*</span>
-              </label>
-              <input id="input-name" type="text" required placeholder="例如：陳大衛夫婦、林恩惠、張志明牧師"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition" />
-              <p class="text-[11px] text-stone-500 mt-1">將完全依此名稱刊登於報章賀報上，請確認字體無誤。</p>
-            </div>
+          <!-- Name -->
+          <div>
+            <label for="input-name" class="block text-sm font-semibold text-stone-800 mb-1">
+              登報芳名 <span class="text-rose-600">*</span>
+            </label>
+            <input id="input-name" type="text" required placeholder="例如：陳大衛夫婦、林恩惠、張志明闔府"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition" />
+            <p class="text-[11px] text-stone-500 mt-1">將完全依此名稱刊登於報章賀報上，請確認字體無誤。</p>
           </div>
 
-          <!-- Phone & Fellowship -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="input-phone" class="block text-sm font-semibold text-stone-800 mb-1">
-                聯絡電話 (WhatsApp) <span class="text-rose-600">*</span>
-              </label>
-              <input id="input-phone" type="tel" required placeholder="例如：012-8881234"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition" />
-            </div>
+          <!-- Phone -->
+          <div>
+            <label for="input-phone" class="block text-sm font-semibold text-stone-800 mb-1">
+              聯絡電話 (WhatsApp) <span class="text-rose-600">*</span>
+            </label>
+            <input id="input-phone" type="tel" required placeholder="例如：012-8881234"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition" />
           </div>
 
           <!-- Amount Selection -->
           <div>
             <label for="input-amount" class="block text-sm font-semibold text-stone-800 mb-1.5">
-              賀報奉獻份額（馬幣 RM）, 衛理報一頁(A4) 是RM600 ,若超過則轉奉獻福源堂感恩奉獻!!!<span class="text-rose-600">*</span>
+              賀報奉獻份額（馬幣 RM） <span class="text-rose-600">*</span>
             </label>
             <div id="amount-pills" class="flex flex-wrap gap-2 mb-2.5">
-              <button type="button" data-amount="10" class="amount-pill px-3.5 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">RM 10</button>
-              <button type="button" data-amount="20" class="amount-pill selected px-3.5 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">RM 20</button>
-              <button type="button" data-amount="custom" class="amount-pill px-3.5 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">自訂金額</button>
+              <button type="button" data-amount="10" class="amount-pill selected px-4 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">RM 10</button>
+              <button type="button" data-amount="20" class="amount-pill px-4 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">RM 20</button>
+              <button type="button" data-amount="custom" class="amount-pill px-4 py-1.5 rounded-xl border border-stone-300 text-sm font-semibold text-stone-700 hover:border-rose-700 transition">自訂金額</button>
             </div>
             <div class="relative max-w-xs">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-stone-500">RM</span>
-              <input id="input-amount" type="number" min="1" step="1" value="50" required
+              <input id="input-amount" type="number" min="1" step="1" value="10" required
                 class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm font-semibold transition" />
             </div>
           </div>
@@ -306,22 +302,16 @@
           <!-- Payment Method -->
           <div>
             <span class="block text-sm font-semibold text-stone-800 mb-1.5">付款方式</span>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <label class="cursor-pointer">
                 <input type="radio" name="payMethod" value="銀行轉帳" checked class="peer sr-only" />
-                <div class="text-center px-2 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-700 peer-checked:border-rose-800 peer-checked:bg-rose-50 peer-checked:text-rose-900 transition">
+                <div class="text-center px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-700 peer-checked:border-rose-800 peer-checked:bg-rose-50 peer-checked:text-rose-900 transition">
                   銀行轉帳
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="payMethod" value="DuitNow QR" class="peer sr-only" />
-                <div class="text-center px-2 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-700 peer-checked:border-rose-800 peer-checked:bg-rose-50 peer-checked:text-rose-900 transition">
-                  DuitNow QR
-                </div>
-              </label>
-              <label class="cursor-pointer">
                 <input type="radio" name="payMethod" value="現金交予籌委" class="peer sr-only" />
-                <div class="text-center px-2 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-700 peer-checked:border-rose-800 peer-checked:bg-rose-50 peer-checked:text-rose-900 transition">
+                <div class="text-center px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-700 peer-checked:border-rose-800 peer-checked:bg-rose-50 peer-checked:text-rose-900 transition">
                   現金交付
                 </div>
               </label>
@@ -361,7 +351,7 @@
           <!-- Blessing Message -->
           <div>
             <label for="input-blessing" class="block text-sm font-semibold text-stone-800 mb-1">
-              給新人的祝福語,會幫你轉達 <span class="text-xs font-normal text-stone-400">（選填）</span>
+              給新人的祝福語 <span class="text-xs font-normal text-stone-400">（選填）</span>
             </label>
             <input id="input-blessing" type="text" placeholder="例如：願主賜福子俊與怡恬百年好合、永浴愛河！"
               class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-rose-700 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition" />
@@ -390,7 +380,7 @@
         <div class="bg-white rounded-2xl border border-rose-100 p-4 shadow-sm">
           <p class="text-xs text-stone-500 font-medium">報名總筆數</p>
           <p id="stat-count" class="text-2xl font-bold text-rose-950 mt-1">0</p>
-          <p class="text-[11px] text-stone-400 mt-0.5">含個人與夫婦聯名</p>
+          <p class="text-[11px] text-stone-400 mt-0.5">所有已提交名單</p>
         </div>
         <div class="bg-white rounded-2xl border border-rose-100 p-4 shadow-sm">
           <p class="text-xs text-stone-500 font-medium">累計總金額</p>
@@ -442,7 +432,7 @@
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
             <div class="relative flex-1 min-w-[160px] max-w-xs">
               <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="admin-search" type="text" placeholder="搜尋芳名、電話或小組..."
+              <input id="admin-search" type="text" placeholder="搜尋芳名、電話或編號..."
                 class="w-full pl-9 pr-3 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm focus:border-rose-700 outline-none" />
             </div>
             <select id="admin-filter-status" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm bg-white outline-none">
@@ -479,7 +469,7 @@
               <tr class="bg-rose-50/70 text-rose-950 border-b border-rose-100">
                 <th class="py-3 px-4 font-semibold">編號／時間</th>
                 <th class="py-3 px-3 font-semibold">登報芳名</th>
-                <th class="py-3 px-3 font-semibold">聯絡與小組</th>
+                <th class="py-3 px-3 font-semibold">聯絡電話</th>
                 <th class="py-3 px-3 font-semibold">金額／方式</th>
                 <th class="py-3 px-3 font-semibold text-center">憑單</th>
                 <th class="py-3 px-3 font-semibold text-center">狀態</th>
@@ -586,7 +576,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['編號', '提交時間', '登報芳名', '署名方式', '聯絡電話', '堂會/小組', '金額(RM)', '付款方式', '祝福語', '憑單雲端連結', '核對狀態']);
+      sheet.appendRow(['編號', '提交時間', '登報芳名', '聯絡電話', '金額(RM)', '付款方式', '祝福語', '憑單雲端連結', '核對狀態']);
     }
 
     var receiptUrl = '無（現金交付）';
@@ -603,8 +593,8 @@ function doPost(e) {
     }
 
     sheet.appendRow([
-      data.id, data.createdAt, data.name, data.type, data.phone,
-      data.group || '', data.amount, data.payMethod, data.blessing || '',
+      data.id, data.createdAt, data.name, data.phone,
+      data.amount, data.payMethod, data.blessing || '',
       receiptUrl, '待核對'
     ]);
 
@@ -716,7 +706,7 @@ function doPost(e) {
 
   <script>
     (function () {
-      const STORAGE_RECORDS_KEY = 'sibu_wedding_ad_records_v1';
+      const STORAGE_RECORDS_KEY = 'sibu_wedding_ad_records_v2';
       const STORAGE_SETTINGS_KEY = 'sibu_wedding_ad_settings_v1';
 
       // Built-in sample SVG receipt for demo entries
@@ -724,7 +714,7 @@ function doPost(e) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="520" viewBox="0 0 420 520">
           <rect width="420" height="520" fill="#ffffff"/>
           <rect width="420" height="86" fill="#8B1E3F"/>
-          <text x="210" y="38" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="14" font-weight="bold">DUITNOW TRANSFER RECEIPT</text>
+          <text x="210" y="38" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="14" font-weight="bold">BANK TRANSFER RECEIPT</text>
           <text x="210" y="64" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold">轉帳成功（示範憑單）</text>
           <circle cx="210" cy="135" r="24" fill="#DCFCE7"/>
           <path d="M199 135 l7 7 l15 -15" stroke="#15803D" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -761,13 +751,11 @@ function doPost(e) {
         {
           id: 'HB-2027-001',
           name: '陳大衛夫婦',
-          type: '夫婦聯名',
           phone: '012-8812345',
-          group: '愛蓮街福源堂 · 成青團契',
-          amount: 50,
+          amount: 20,
           payMethod: '銀行轉帳',
           blessing: '願主賜福子俊與怡恬百年好合、恩愛白頭！',
-          receiptDataUrl: makeSampleReceiptSvg('陳大衛夫婦', 50, 'DN20261228001', '2026-12-28 10:15'),
+          receiptDataUrl: makeSampleReceiptSvg('陳大衛夫婦', 20, 'TR20261228001', '2026-12-28 10:15'),
           status: 'verified',
           createdAt: '2026-12-28 10:18',
           isDemo: true
@@ -775,13 +763,11 @@ function doPost(e) {
         {
           id: 'HB-2027-002',
           name: '林恩惠',
-          type: '個人',
           phone: '013-8023456',
-          group: '愛蓮街福源堂 · 詩班',
-          amount: 30,
-          payMethod: 'DuitNow QR',
+          amount: 10,
+          payMethod: '銀行轉帳',
           blessing: '主恩滿溢，新婚快樂！',
-          receiptDataUrl: makeSampleReceiptSvg('林恩惠', 30, 'DN20261228002', '2026-12-28 11:40'),
+          receiptDataUrl: makeSampleReceiptSvg('林恩惠', 10, 'TR20261228002', '2026-12-28 11:40'),
           status: 'verified',
           createdAt: '2026-12-28 11:42',
           isDemo: true
@@ -789,13 +775,11 @@ function doPost(e) {
         {
           id: 'HB-2027-003',
           name: '張志明闔府',
-          type: '闔府',
           phone: '016-8765432',
-          group: '愛蓮街福源堂 · 弟兄小組',
-          amount: 100,
+          amount: 20,
           payMethod: '銀行轉帳',
           blessing: '祝賀蘇少萃賢伉儷喜添新媳，一對新人永結同心！',
-          receiptDataUrl: makeSampleReceiptSvg('張志明闔府', 100, 'DN20261228003', '2026-12-28 13:20'),
+          receiptDataUrl: makeSampleReceiptSvg('張志明闔府', 20, 'TR20261228003', '2026-12-28 13:20'),
           status: 'pending',
           createdAt: '2026-12-28 13:25',
           isDemo: true
@@ -1139,12 +1123,10 @@ function doPost(e) {
                   <span>${escapeHtml(r.name)}</span>
                   ${r.isDemo ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">示範</span>' : ''}
                 </div>
-                <div class="text-[11px] text-stone-500">${escapeHtml(r.type)}</div>
                 ${r.blessing ? `<div class="text-[11px] text-rose-700/80 mt-0.5 line-clamp-1">「${escapeHtml(r.blessing)}」</div>` : ''}
               </td>
               <td class="py-3 px-3">
                 <div class="text-stone-800 font-mono text-xs">${escapeHtml(r.phone)}</div>
-                <div class="text-[11px] text-stone-500">${escapeHtml(r.group || '—')}</div>
               </td>
               <td class="py-3 px-3 whitespace-nowrap">
                 <div class="font-bold text-rose-900">RM ${Number(r.amount || 0).toLocaleString()}</div>
@@ -1214,14 +1196,12 @@ function doPost(e) {
           showToast('目前沒有資料可匯出');
           return;
         }
-        const headers = ['編號', '提交時間', '登報芳名', '署名方式', '聯絡電話', '堂會/小組', '金額(RM)', '付款方式', '核對狀態', '祝福語'];
+        const headers = ['編號', '提交時間', '登報芳名', '聯絡電話', '金額(RM)', '付款方式', '核對狀態', '祝福語'];
         const rows = records.map(r => [
           r.id,
           r.createdAt,
           r.name,
-          r.type,
           r.phone,
-          r.group || '',
           r.amount,
           r.payMethod,
           r.status === 'verified' ? '已確認' : '待核對',
@@ -1371,9 +1351,7 @@ function doPost(e) {
           hideFormError();
 
           const name = document.getElementById('input-name').value.trim();
-          const type = document.getElementById('input-type').value;
           const phone = document.getElementById('input-phone').value.trim();
-          const group = document.getElementById('input-group').value.trim();
           const amount = Number(document.getElementById('input-amount').value);
           const payMethodEl = document.querySelector('input[name="payMethod"]:checked');
           const payMethod = payMethodEl ? payMethodEl.value : '銀行轉帳';
@@ -1383,15 +1361,13 @@ function doPost(e) {
           if (!phone) return showFormError('請填寫聯絡電話（WhatsApp），方便籌委核對聯絡。');
           if (!amount || amount <= 0) return showFormError('請輸入有效的奉獻金額（馬幣 RM）。');
           if (payMethod !== '現金交予籌委' && !currentReceiptDataUrl) {
-            return showFormError('請先上傳您的銀行轉帳或 DuitNow 付款憑單截圖。');
+            return showFormError('請先上傳您的銀行轉帳付款憑單截圖。');
           }
 
           const newRecord = {
             id: generateRefId(),
             name,
-            type,
             phone,
-            group,
             amount,
             payMethod,
             blessing,
@@ -1425,10 +1401,9 @@ function doPost(e) {
           document.getElementById('success-panel').classList.remove('hidden');
           document.getElementById('success-summary').innerHTML = `
             <div class="flex justify-between"><span class="text-stone-500">報名編號</span><span class="font-mono font-bold text-rose-900">${escapeHtml(newRecord.id)}</span></div>
-            <div class="flex justify-between"><span class="text-stone-500">登報芳名</span><span class="font-bold text-stone-900">${escapeHtml(newRecord.name)}（${escapeHtml(newRecord.type)}）</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">登報芳名</span><span class="font-bold text-stone-900">${escapeHtml(newRecord.name)}</span></div>
             <div class="flex justify-between"><span class="text-stone-500">聯絡電話</span><span class="font-mono text-stone-800">${escapeHtml(newRecord.phone)}</span></div>
             <div class="flex justify-between"><span class="text-stone-500">奉獻份額</span><span class="font-bold text-emerald-700">RM ${newRecord.amount.toLocaleString()}（${escapeHtml(newRecord.payMethod)}）</span></div>
-            ${newRecord.group ? `<div class="flex justify-between"><span class="text-stone-500">堂會／小組</span><span class="text-stone-800">${escapeHtml(newRecord.group)}</span></div>` : ''}
           `;
 
           if (typeof confetti === 'function') {
@@ -1449,9 +1424,9 @@ function doPost(e) {
         document.getElementById('btn-register-another').addEventListener('click', () => {
           document.getElementById('registration-form').reset();
           clearReceiptUpload();
-          document.getElementById('input-amount').value = '50';
+          document.getElementById('input-amount').value = '10';
           document.querySelectorAll('.amount-pill').forEach(b => {
-            b.classList.toggle('selected', b.getAttribute('data-amount') === '50');
+            b.classList.toggle('selected', b.getAttribute('data-amount') === '10');
           });
           document.getElementById('receipt-required-star').classList.remove('hidden');
           document.getElementById('cash-hint').classList.add('hidden');
