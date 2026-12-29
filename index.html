@@ -744,7 +744,7 @@ function doPost(e) {
         deadline: '2027-01-04（星期一）',
         adHeadline: '恭賀 蘇少萃、黃萍賢伉儷 令郎 子俊君 與 謝怡恬小姐 新婚誌喜',
         adminPin: '2027',
-        webhookUrl: ''
+        webhookUrl: 'https://script.google.com/macros/s/AKfycbxcFs4dfMQbuYVE2Ka5tydZLqGXoS9_n6Dp6sHwQoN4e-44KNX_X7FSktirIoH7GHR3GA/exec'
       };
 
       const DEMO_RECORDS = [
@@ -801,7 +801,11 @@ function doPost(e) {
       function loadSettings() {
         try {
           const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
-          if (raw) return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+          if (raw) {
+            const merged = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+            if (!merged.webhookUrl) merged.webhookUrl = DEFAULT_SETTINGS.webhookUrl;
+            return merged;
+          }
         } catch (e) {}
         return Object.assign({}, DEFAULT_SETTINGS);
       }
@@ -1121,7 +1125,7 @@ function doPost(e) {
               <td class="py-3 px-3">
                 <div class="font-bold text-stone-900 flex items-center gap-1.5">
                   <span>${escapeHtml(r.name)}</span>
-                  ${r.isDemo ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">示範</span>' : ''}
+                  ${r.isDemo ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">示範</span>' : ''}${r.synced ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-normal">已同步試算表</span>' : ''}
                 </div>
                 ${r.blessing ? `<div class="text-[11px] text-rose-700/80 mt-0.5 line-clamp-1">「${escapeHtml(r.blessing)}」</div>` : ''}
               </td>
@@ -1377,19 +1381,32 @@ function doPost(e) {
             isDemo: false
           };
 
-          // Optional remote sync if organizer configured a public HTTPS Apps Script URL
+          const submitBtn = document.getElementById('btn-submit-form');
+          const origBtnHtml = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-70', 'cursor-wait');
+          submitBtn.textContent = '正在提交並同步至 Google 試算表...';
+
+          let syncedToCloud = false;
+          // Remote sync to Google Apps Script (Google Sheets + Drive)
           if (settings.webhookUrl && settings.webhookUrl.startsWith('https://script.google.com/')) {
             try {
               await fetch(settings.webhookUrl, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(newRecord)
               });
+              syncedToCloud = true;
             } catch (err) {
-              // Gracefully continue saving locally
+              syncedToCloud = false;
             }
           }
+          newRecord.synced = syncedToCloud;
+
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-70', 'cursor-wait');
+          submitBtn.innerHTML = origBtnHtml;
 
           records.unshift(newRecord);
           saveRecords();
@@ -1404,6 +1421,7 @@ function doPost(e) {
             <div class="flex justify-between"><span class="text-stone-500">登報芳名</span><span class="font-bold text-stone-900">${escapeHtml(newRecord.name)}</span></div>
             <div class="flex justify-between"><span class="text-stone-500">聯絡電話</span><span class="font-mono text-stone-800">${escapeHtml(newRecord.phone)}</span></div>
             <div class="flex justify-between"><span class="text-stone-500">奉獻份額</span><span class="font-bold text-emerald-700">RM ${newRecord.amount.toLocaleString()}（${escapeHtml(newRecord.payMethod)}）</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">雲端同步</span><span class="text-xs font-semibold ${syncedToCloud ? 'text-emerald-700' : 'text-amber-700'}">${syncedToCloud ? '已傳送至後台 Google 試算表' : '已儲存於本機（請稍後確認網路）'}</span></div>
           `;
 
           if (typeof confetti === 'function') {
