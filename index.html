@@ -343,9 +343,10 @@
                 </div>
               </div>
             </div>
-            <p id="cash-hint" class="hidden text-xs text-emerald-700 mt-1.5">
-              您選擇了「現金交付」，可免上傳轉帳憑單；籌委收到現金後將於後台確認。
-            </p>
+            <div id="cash-hint" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm text-emerald-800 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span>您選擇了「現金交付」，<strong>無需上傳銀行收據</strong>；現金交予志衛後將於後台確認。</span>
+            </div>
           </div>
 
           <!-- Blessing Message -->
@@ -1311,14 +1312,19 @@ function doPost(e) {
           }
         });
 
-        // Payment method change (Cash relaxes receipt upload)
+        // Payment method change (Cash hides & bypasses receipt upload)
+        function syncPayMethodUI() {
+          const checked = document.querySelector('input[name="payMethod"]:checked');
+          const isCash = checked ? checked.value.includes('現金') : false;
+          document.getElementById('receipt-required-star').classList.toggle('hidden', isCash);
+          document.getElementById('dropzone').classList.toggle('hidden', isCash);
+          document.getElementById('cash-hint').classList.toggle('hidden', !isCash);
+          if (isCash) hideFormError();
+        }
         document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
-          radio.addEventListener('change', () => {
-            const isCash = radio.value === '現金交予籌委' && radio.checked;
-            document.getElementById('receipt-required-star').classList.toggle('hidden', isCash);
-            document.getElementById('cash-hint').classList.toggle('hidden', !isCash);
-          });
+          radio.addEventListener('change', syncPayMethodUI);
         });
+        syncPayMethodUI();
 
         // File upload & drag-drop
         const inputReceipt = document.getElementById('input-receipt');
@@ -1364,7 +1370,17 @@ function doPost(e) {
           if (!name) return showFormError('請填寫要刊登在報章上的「登報芳名」。');
           if (!phone) return showFormError('請填寫聯絡電話（WhatsApp），方便籌委核對聯絡。');
           if (!amount || amount <= 0) return showFormError('請輸入有效的奉獻金額（馬幣 RM）。');
-          if (payMethod !== '現金交予籌委' && !currentReceiptDataUrl) {
+          const isCashPay = payMethod.includes('現金');
+          let receiptBase64 = '';
+          let receiptMime = 'image/jpeg';
+          const effectiveReceiptUrl = isCashPay ? '' : currentReceiptDataUrl;
+          if (effectiveReceiptUrl && effectiveReceiptUrl.indexOf('base64,') > -1) {
+            const parts = effectiveReceiptUrl.split('base64,');
+            const m = parts[0].match(/:(.*?);/);
+            if (m && m[1]) receiptMime = m[1];
+            receiptBase64 = parts[1].replace(/\s/g, '');
+          }
+          if (!isCashPay && receiptBase64.length < 100) {
             return showFormError('請先上傳您的銀行轉帳付款憑單截圖。');
           }
 
@@ -1375,7 +1391,9 @@ function doPost(e) {
             amount,
             payMethod,
             blessing,
-            receiptDataUrl: currentReceiptDataUrl,
+            receiptDataUrl: effectiveReceiptUrl,
+            receiptBase64,
+            receiptMime,
             status: 'pending',
             createdAt: formatNow(),
             isDemo: false
@@ -1434,7 +1452,7 @@ function doPost(e) {
         document.getElementById('btn-copy-wa-receipt').addEventListener('click', () => {
           if (!lastSubmittedRecord) return;
           const r = lastSubmittedRecord;
-          const msg = `【聯名結婚賀報報名回報】\n賀：蘇少萃夫婦令郎 蘇子俊 ＆ 謝怡恬 新婚誌喜\n編號：${r.id}\n登報芳名：${r.name}\n金額：RM ${r.amount}（${r.payMethod}）\n狀態：已提交報名與憑單，請籌委查收，願主賜福！`;
+          const msg = `【聯名結婚賀報報名回報】\n賀：蘇少萃夫婦令郎 蘇子俊 ＆ 謝怡恬 新婚誌喜\n編號：${r.id}\n登報芳名：${r.name}\n金額：RM ${r.amount}（${r.payMethod}）\n狀態：${r.payMethod.includes('現金') ? '已提交報名（現金交付），願主賜福！' : '已提交報名與憑單，請查收，願主賜福！'}`;
           copyText(msg, '已複製 WhatsApp 回報文字，可直接貼到群組！');
         });
 
@@ -1447,6 +1465,7 @@ function doPost(e) {
             b.classList.toggle('selected', b.getAttribute('data-amount') === '10');
           });
           document.getElementById('receipt-required-star').classList.remove('hidden');
+          document.getElementById('dropzone').classList.remove('hidden');
           document.getElementById('cash-hint').classList.add('hidden');
           document.getElementById('live-name-preview').textContent = '（輸入芳名即時預覽）';
           document.getElementById('success-panel').classList.add('hidden');
